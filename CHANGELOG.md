@@ -7,6 +7,21 @@ aims for [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 The release workflow publishes the section for the pushed tag, verbatim —
 this file is the release notes' single source.
 
+## [0.1.31] - 2026-12-12 — base-floor launcher reasons: missing npm/cargo name their root-free route; shell_floor 3.2 declared with door tests
+
+### Fixed — the launcher's missing-dependency deaths named no install route (floor rollout Task 7/2)
+
+- `bin/echoprism` died with bare `npm not found on PATH` / `cargo not found on PATH` — on an
+  untouched Mac that is a dead end. Both reasons now name the root-free route in ONE line:
+  node+npm via `curl -fsSL https://fnm.vercel.app/install | sh` (or mise), cargo via
+  `curl --proto '=https' -sSf https://sh.rustup.rs | sh` — no admin rights.
+- `tests/test_doors.sh` (new) probes the launcher at the base floor (`floor-sandbox.sh macos`):
+  `--help` WORKS; `web` REASON with the route on the verdict line — RED before the fix
+  (bare "npm not found"), green after. Runs under `sh` and `/bin/bash` 3.2.
+- `rtc-ship.json` declares `shell_floor` 3.2 with the door tests as the floor test command
+  (the launcher is pure bash; the app itself needs node/cargo, which the launcher names).
+- README gains "Requirements and floor".
+
 ## [0.1.30] - 2026-11-19
 
 ### Fixed — audio-only no longer swaps in the Arabic AI dub on a mid-play URL refresh

@@ -80,14 +80,16 @@ fi
 
 if [ "$cmd" = build ]; then exec scripts/build-from-source.sh; fi
 
-command -v npm >/dev/null 2>&1 || die "npm not found on PATH"
+# Base floor (untouched Mac, no admin rights): node/npm come from a root-free installer —
+# fnm or mise via curl (see README "Requirements and floor"); the reason line names it.
+command -v npm >/dev/null 2>&1 || die "npm not found on PATH — root-free route: curl -fsSL https://fnm.vercel.app/install | sh (or mise) installs node+npm without admin rights"
 if [ ! -d node_modules ]; then
   echo "echoprism: node_modules missing — running npm ci" >&2
   npm ci
 fi
 
 case "$cmd" in
-  dev) command -v cargo >/dev/null 2>&1 || die "cargo not found on PATH (needed by tauri dev)"
+  dev) command -v cargo >/dev/null 2>&1 || die "cargo not found on PATH (needed by tauri dev) — root-free route: curl --proto '=https' -sSf https://sh.rustup.rs | sh installs rustup+cargo without admin rights"
        exec npm run tauri:dev ;;
   web) exec npm run dev ;;
 esac

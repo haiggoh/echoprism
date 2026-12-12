@@ -72,6 +72,22 @@ scripts/build-from-source.sh
   Playing and media keys
 - Opt-in, local-first crash reports — nothing uploads without you
 
+## Requirements and floor
+
+Base floor = an untouched Mac: `/bin/sh`, `/bin/bash` 3.2, **no** Command Line Tools, no
+Homebrew, no node/npm/cargo. The launcher `bin/echoprism` is pure bash and runs there; the
+one door probes WORKS at the base floor:
+
+| door | base-floor verdict | root-free route |
+|---|---|---|
+| `echoprism` launcher (`bin/echoprism`, bash) | WORKS for `--help`/`where`; REASON naming the route when node/cargo is missing | node+npm: `curl -fsSL https://fnm.vercel.app/install \| sh` (or mise); cargo: `curl --proto '=https' -sSf https://sh.rustup.rs \| sh` — no admin rights |
+
+`tests/test_doors.sh` asserts WORKS/REASON at the base floor and that a missing-dependency
+reason names a root-free route (`floor-sandbox.sh macos --probe`). Floor declared in
+`rtc-ship.json`: `shell_floor` 3.2 (door tests as the floor test command). The app itself
+needs node/npm/cargo — on the base floor the launcher says so in one line instead of dying
+silently.
+
 ## Development
 
 ```sh
