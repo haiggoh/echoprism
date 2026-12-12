@@ -8,6 +8,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/.." && pwd)
 fail=0
 STEPS=$(mktemp)
+trap 'rm -f "$STEPS"' EXIT
 printf 'true\n' > "$STEPS"
 
 probe() { # <name> <cmd> [need_route]
@@ -37,10 +38,17 @@ probe() { # <name> <cmd> [need_route]
   esac
 }
 
-probe help "bash '$ROOT/bin/echoprism' --help"
-probe web  "bash '$ROOT/bin/echoprism' web" route
+probe_works() { # <name> <cmd> — doors that must not depend on any missing tool
+  name=$1; cmd=$2
+  out=$(floor-sandbox.sh macos "$STEPS" --probe "$cmd" 2>/dev/null | tail -1)
+  case $out in
+    WORKS*) printf 'ok   %s: %s\n' "$name" "$out" ;;
+    *) printf 'FAIL %s: must be WORKS, got: %s\n' "$name" "$out"; fail=1 ;;
+  esac
+}
 
-rm -f "$STEPS"
+probe_works help "bash '$ROOT/bin/echoprism' --help"
+probe web  "bash '$ROOT/bin/echoprism' web" route
 if [ "$fail" -eq 0 ]; then
   echo "all doors WORKS/REASON at the base floor, missing-dep reasons name a root-free route"
 fi
